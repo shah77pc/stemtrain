@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<style>text{font-family:Arial,sans-serif;fill:#e6edf3} .muted{fill:#a9b6c4}</style>
+<text x="28" y="42" font-size="28" font-weight="700">Synthetic clip events by bar</text>
+<text class="muted" x="28" y="72" font-size="17">Counts from demo.py → arranger.py extract; 16 bars at 120 BPM</text>
+<line x1="90" y1="430.0" x2="1170" y2="430.0" stroke="#30363d"/>
+<text class="muted" x="76" y="435.0" text-anchor="end" font-size="15">0</text>
+<line x1="90" y1="375.0" x2="1170" y2="375.0" stroke="#30363d"/>
+<text class="muted" x="76" y="380.0" text-anchor="end" font-size="15">2</text>
+<line x1="90" y1="320.0" x2="1170" y2="320.0" stroke="#30363d"/>
+<text class="muted" x="76" y="325.0" text-anchor="end" font-size="15">4</text>
+<line x1="90" y1="265.0" x2="1170" y2="265.0" stroke="#30363d"/>
+<text class="muted" x="76" y="270.0" text-anchor="end" font-size="15">6</text>
+<line x1="90" y1="210.0" x2="1170" y2="210.0" stroke="#30363d"/>
+<text class="muted" x="76" y="215.0" text-anchor="end" font-size="15">8</text>
+<line x1="90" y1="155.0" x2="1170" y2="155.0" stroke="#30363d"/>
+<text class="muted" x="76" y="160.0" text-anchor="end" font-size="15">10</text>
+<line x1="90" y1="100.0" x2="1170" y2="100.0" stroke="#30363d"/>
+<text class="muted" x="76" y="105.0" text-anchor="end" font-size="15">12</text>
+<rect x="102.2" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="102.2" y="210.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="102.2" y="182.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="123.8" y="455" text-anchor="middle" font-size="15">1</text>
+<rect x="169.7" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="169.7" y="210.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="169.7" y="182.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="191.2" y="455" text-anchor="middle" font-size="15">2</text>
+<rect x="237.2" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="237.2" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="237.2" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="237.2" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="258.8" y="455" text-anchor="middle" font-size="15">3</text>
+<rect x="304.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="304.6" y="237.5" width="43.2" height="82.5" fill="#5AA9E6"/>
+<rect x="304.6" y="127.5" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="304.6" y="100.0" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="326.2" y="455" text-anchor="middle" font-size="15">4</text>
+<rect x="372.1" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="372.1" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="372.1" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="372.1" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="393.8" y="455" text-anchor="middle" font-size="15">5</text>
+<rect x="439.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="439.6" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="439.6" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="439.6" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="461.2" y="455" text-anchor="middle" font-size="15">6</text>
+<rect x="507.1" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="507.1" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="507.1" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="507.1" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="528.8" y="455" text-anchor="middle" font-size="15">7</text>
+<rect x="574.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="574.6" y="237.5" width="43.2" height="82.5" fill="#5AA9E6"/>
+<rect x="574.6" y="127.5" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="574.6" y="100.0" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="596.2" y="455" text-anchor="middle" font-size="15">8</text>
+<rect x="642.1" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="642.1" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="642.1" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="642.1" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="663.8" y="455" text-anchor="middle" font-size="15">9</text>
+<rect x="709.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="709.6" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="709.6" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="709.6" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="731.2" y="455" text-anchor="middle" font-size="15">10</text>
+<rect x="777.1" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="777.1" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="777.1" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="777.1" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="798.8" y="455" text-anchor="middle" font-size="15">11</text>
+<rect x="844.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="844.6" y="237.5" width="43.2" height="82.5" fill="#5AA9E6"/>
+<rect x="844.6" y="127.5" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="844.6" y="100.0" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="866.2" y="455" text-anchor="middle" font-size="15">12</text>
+<rect x="912.1" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="912.1" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="912.1" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="912.1" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="933.8" y="455" text-anchor="middle" font-size="15">13</text>
+<rect x="979.6" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="979.6" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="979.6" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="979.6" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="1001.2" y="455" text-anchor="middle" font-size="15">14</text>
+<rect x="1047.2" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="1047.2" y="265.0" width="43.2" height="55.0" fill="#5AA9E6"/>
+<rect x="1047.2" y="155.0" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="1047.2" y="127.5" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="1068.8" y="455" text-anchor="middle" font-size="15">15</text>
+<rect x="1114.7" y="320.0" width="43.2" height="110.0" fill="#E6A000"/>
+<rect x="1114.7" y="237.5" width="43.2" height="82.5" fill="#5AA9E6"/>
+<rect x="1114.7" y="127.5" width="43.2" height="110.0" fill="#6CCB92"/>
+<rect x="1114.7" y="100.0" width="43.2" height="27.5" fill="#B597E3"/>
+<text class="muted" x="1136.2" y="455" text-anchor="middle" font-size="15">16</text>
+<text class="muted" x="600.0" y="488" text-anchor="middle" font-size="17">Bar</text>
+<rect x="560" y="34" width="17" height="17" fill="#E6A000"/>
+<text x="584" y="49" font-size="16">kick (64)</text>
+<rect x="715" y="34" width="17" height="17" fill="#5AA9E6"/>
+<text x="739" y="49" font-size="16">snare (32)</text>
+<rect x="870" y="34" width="17" height="17" fill="#6CCB92"/>
+<text x="894" y="49" font-size="16">hat (64)</text>
+<rect x="1025" y="34" width="17" height="17" fill="#B597E3"/>
+<text x="1049" y="49" font-size="16">bass (16)</text>
+</svg>

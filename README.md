@@ -26,6 +26,28 @@ A **stem** is one separate track from a song, such as drums, bass, or vocals. He
 3. `patterns.py train` learns drum timing from one or more extracted projects and writes a PyTorch checkpoint.
 4. `patterns.py generate` samples a new drum sequence, uses one-shot sounds from a kit, and passes the resulting timing list to the same mixing code.
 
+```mermaid
+flowchart LR
+    A[Aligned WAV tracks] --> B[Extract clips]
+    B --> C[Clip files and bank.json]
+    B --> D[events.json timing]
+    C --> E[Render mix]
+    D --> E
+    R[Optional replacement WAVs] --> E
+    E --> F[Output tracks and mix.wav]
+    D --> G[Train drum timing model]
+    G --> H[Checkpoint]
+    H --> I[Generate drum events]
+    K[One-shot drum kit] --> I
+    I --> E
+```
+
+## Synthetic demo chart
+
+![Stacked bar chart of synthetic clip events in each of 16 bars](docs/synthetic-drum-events.svg)
+
+This chart counts the clips found by `arranger.py extract` in the generated `demo.py` fixture: 64 kicks, 32 snares, 64 hats, and 16 bass loops, for 176 events. The first two bars omit snare by design. It shows the timing data the code extracted; it is not a measure of musical quality. Rebuild it with `py -3 docs/build_synthetic_chart.py` using NumPy and SoundFile from `requirements.txt`.
+
 ## Run the synthetic demo
 
 Install Python with the packages in `requirements.txt`, then run these commands from the repository root:
