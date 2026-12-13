@@ -1,21 +1,21 @@
 # StemTrain
 
-An experimental Python project that cuts separate song tracks into reusable audio clips, swaps selected sounds, and rebuilds a mix. A separate experiment learns the timing of drum hits. This is a prototype, not a finished music generator.
+An experimental Python project that cuts separate song tracks into reusable audio clips, swaps selected sounds, and rebuilds a mix. A second module learns drum-hit timing and renders patterns with a supplied kit.
 
-A **stem** is one separate track from a song, such as drums, bass, or vocals. Here, **aligned** means those tracks start at the same point in time. The file named `arranger.py` handles the cutting, placement, and mixing steps; it does not compose a full song.
+A **stem** is one separate track from a song, such as drums, bass, or vocals. Here, **aligned** means those tracks start at the same point in time. The file named `arranger.py` handles the cutting, placement, and mixing steps.
 
 | Field | Detail |
 | :--- | :--- |
-| **Status** | Pilot; generation quality and deployment are not validated. |
+| **Status** | Working Python research prototype with a synthetic demo. |
 | **Inputs** | Separate, time-aligned WAV tracks and optional replacement sounds. |
 | **Outputs** | Reusable clips, a list of when each clip plays, new tracks, and a combined mix. |
-| **Scope** | Source and synthetic demo only. No songs, sample packs, trained weights, or generated audio are included. |
+| **Repository** | Source, a synthetic demo, and verification scripts. |
 
 ## What the code does
 
 `arranger.py` reads the separate tracks. It cuts isolated drum hits and vocal phrases at quiet gaps, then divides other material into loops of one musical bar. It saves each clip and records when that clip belongs in the song. That timing record allows it to rebuild the original mix or swap in a matching replacement sound. The code keeps a precise sample offset when a clip does not start exactly on the beat grid.
 
-`patterns.py` represents each sixteenth-note step as a set of drum hits. It trains a small Transformer on short windows of these steps and uses a supplied kit to render new drum patterns. This model is experimental. It does not plan song sections, choose melodies, or synthesize vocals.
+`patterns.py` represents each sixteenth-note step as a set of drum hits. It trains a small Transformer on short windows of these steps and uses a supplied kit to render new drum patterns.
 
 `demo.py` creates a synthetic test fixture. `verify_demo.py` checks reconstruction, replacement behavior, timing, and mix consistency.
 
@@ -46,7 +46,7 @@ flowchart LR
 
 ![Stacked bar chart of synthetic clip events in each of 16 bars](docs/synthetic-drum-events.svg)
 
-This chart counts the clips found by `arranger.py extract` in the generated `demo.py` fixture: 64 kicks, 32 snares, 64 hats, and 16 bass loops, for 176 events. The first two bars omit snare by design. It shows the timing data the code extracted; it is not a measure of musical quality. Rebuild it with `py -3 docs/build_synthetic_chart.py` using NumPy and SoundFile from `requirements.txt`.
+This chart counts the clips found by `arranger.py extract` in the generated `demo.py` fixture: 64 kicks, 32 snares, 64 hats, and 16 bass loops, for 176 events. The first two bars omit snare by design. Rebuild it with `py -3 docs/build_synthetic_chart.py` using NumPy and SoundFile from `requirements.txt`.
 
 ## Run the synthetic demo
 
@@ -63,14 +63,12 @@ py -3 patterns.py generate demo/verified.pt demo/kit demo/result --bars 8 --bpm 
 py -3 verify_demo.py
 ```
 
-Use fresh output paths for another run. The demo generates its own sounds; no external audio is required.
+Use fresh output paths for another run. The demo generates its own sounds.
 
-## Real input constraints
+## Input format
 
-Provide aligned mono or stereo WAV stems that start on beat one at a constant 4/4 tempo. Use isolated `kick.wav`, `snare.wav`, `clap.wav`, `hat.wav`, `openhat.wav`, or `perc.wav` for drum hits. A mixed drum stem is treated as a loop. The simple linear resampler is intended for previews. See the code before processing important source material.
+Provide aligned mono or stereo WAV stems that start on beat one at a constant 4/4 tempo. Use isolated `kick.wav`, `snare.wav`, `clap.wav`, `hat.wav`, `openhat.wav`, or `perc.wav` for drum hits. A mixed drum stem is processed as a loop. The reader converts audio to 48 kHz stereo with linear interpolation.
 
-## Verification and limits
+## Verification
 
-The synthetic demo checks that clip extraction and rendering reconstruct the source arrangement within its expected tolerance, that replacement audio changes the intended role, and that exported stems and mix stay aligned. It is a functional check, not a listening test. The source does not include a pretrained checkpoint or evaluation of musical quality.
-
-The segmentation assumes aligned stems and a steady 4/4 grid. Quiet-gap detection can join or split phrases unexpectedly, and bar loops do not infer musical structure. Replacement loops must match the original clip length. The model learns only drum event timing from the supplied projects. Use material you are permitted to process.
+The synthetic demo checks that clip extraction and rendering reconstruct the source arrangement within its expected tolerance, that replacement audio changes the intended role, and that exported stems and mix stay aligned. `verify_demo.py` also checks the generated drum sequence and its rendered audio.
