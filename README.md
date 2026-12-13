@@ -9,7 +9,6 @@ A **stem** is one separate track from a song, such as drums, bass, or vocals. He
 | **Status** | Working Python research prototype with a synthetic demo. |
 | **Inputs** | Separate, time-aligned WAV tracks and optional replacement sounds. |
 | **Outputs** | Reusable clips, a list of when each clip plays, new tracks, and a combined mix. |
-| **Repository** | Source, a synthetic demo, and verification scripts. |
 
 ## What the code does
 
@@ -17,13 +16,13 @@ A **stem** is one separate track from a song, such as drums, bass, or vocals. He
 
 `patterns.py` represents each sixteenth-note step as a set of drum hits. It trains a small Transformer on short windows of these steps and uses a supplied kit to render new drum patterns.
 
-`demo.py` creates a synthetic test fixture. `verify_demo.py` checks reconstruction, replacement behavior, timing, and mix consistency.
+`demo.py` creates a synthetic test fixture. `verify_demo.py` checks mix rebuild accuracy, replacement behavior, timing, and mix consistency.
 
 ## Files and processing steps
 
 1. `arranger.py extract` reads WAV tracks, converts them to 48 kHz stereo for processing, and writes clips plus `bank.json` and `events.json`. Those JSON files describe what clips exist and when they play.
 2. `arranger.py render` follows that timing list. It can replace selected roles with new WAV sounds, then writes separate output tracks, a combined mix, and a report.
-3. `patterns.py train` learns drum timing from one or more extracted projects and writes a PyTorch checkpoint.
+3. `patterns.py train` learns drum timing from one or more clip timelines and writes a PyTorch checkpoint.
 4. `patterns.py generate` samples a new drum sequence, uses one-shot sounds from a kit, and passes the resulting timing list to the same mixing code.
 
 ```mermaid
@@ -71,4 +70,4 @@ Provide aligned mono or stereo WAV stems that start on beat one at a constant 4/
 
 ## Verification
 
-The synthetic demo checks that clip extraction and rendering reconstruct the source arrangement within its expected tolerance, that replacement audio changes the intended role, and that exported stems and mix stay aligned. `verify_demo.py` also checks the generated drum sequence and its rendered audio.
+The synthetic demo checks that clip extraction and rendering rebuild the input arrangement within its expected tolerance, that replacement audio changes the intended role, and that the written tracks and mix stay aligned. `verify_demo.py` also checks the generated drum sequence and its rendered audio.
