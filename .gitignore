@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.deps/
+demo/
+outputs/
+models/
+separated/
+*.wav
+*.mp3
+*.webm
+*.flac
+*.pt
+*.pth
+*.npy
+*.npz
+*.zip
+*.tar.gz
