@@ -1,28 +1,30 @@
 # StemTrain
 
-An experimental, source-only Python pilot for extracting clips from aligned stems, substituting samples, rendering mixes, and learning a basic drum pattern. It is a research prototype, not a finished music generator.
+An experimental Python project that cuts separate song tracks into reusable audio clips, swaps selected sounds, and rebuilds a mix. A separate experiment learns the timing of drum hits. This is a prototype, not a finished music generator.
+
+A **stem** is one separate track from a song, such as drums, bass, or vocals. Here, **aligned** means those tracks start at the same point in time. The file named `arranger.py` handles the cutting, placement, and mixing steps; it does not compose a full song.
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Pilot; generation quality and deployment are not validated. |
-| **Inputs** | User-supplied, aligned WAV stems and a replacement kit. |
-| **Outputs** | Clip bank, editable event timeline, rendered stems, and mix. |
+| **Inputs** | Separate, time-aligned WAV tracks and optional replacement sounds. |
+| **Outputs** | Reusable clips, a list of when each clip plays, new tracks, and a combined mix. |
 | **Scope** | Source and synthetic demo only. No songs, sample packs, trained weights, or generated audio are included. |
 
-## How it works
+## What the code does
 
-`arranger.py` reads aligned stems, segments isolated drum hits and vocal phrases at quiet gaps, splits other material into bar-length loops, and records placements in a clip bank and event timeline. Clip names include a content hash so identical clips can be reused. The timeline records a sixteenth-note step plus a sample offset, which lets the renderer preserve timing that does not land exactly on the grid. It can reconstruct the original arrangement or render it with role-matched replacement WAVs.
+`arranger.py` reads the separate tracks. It cuts isolated drum hits and vocal phrases at quiet gaps, then divides other material into loops of one musical bar. It saves each clip and records when that clip belongs in the song. That timing record allows it to rebuild the original mix or swap in a matching replacement sound. The code keeps a precise sample offset when a clip does not start exactly on the beat grid.
 
-`patterns.py` encodes simultaneous drum hits as a six-bit mask per sixteenth-note step. It trains a small causal Transformer on 64-step windows and samples a new sequence from a supplied one-shot kit. The model does not plan song sections, choose pitched material, or synthesize vocals.
+`patterns.py` represents each sixteenth-note step as a set of drum hits. It trains a small Transformer on short windows of these steps and uses a supplied kit to render new drum patterns. This model is experimental. It does not plan song sections, choose melodies, or synthesize vocals.
 
 `demo.py` creates a synthetic test fixture. `verify_demo.py` checks reconstruction, replacement behavior, timing, and mix consistency.
 
-## Data flow
+## Files and processing steps
 
-1. `extract` reads WAV stems, converts them to 48 kHz stereo for processing, and writes a clip bank (`clips/`, `bank.json`) plus editable timeline (`events.json`).
-2. `render` places clips according to the timeline. Optional role-matched WAVs replace selected clips. It writes per-role stems, a mix, and an arrangement report.
-3. `patterns.py train` learns drum hit masks from one or more extracted projects and writes a PyTorch checkpoint.
-4. `patterns.py generate` samples drum masks, binds available kit one-shots, and sends the new timeline through the same renderer.
+1. `arranger.py extract` reads WAV tracks, converts them to 48 kHz stereo for processing, and writes clips plus `bank.json` and `events.json`. Those JSON files describe what clips exist and when they play.
+2. `arranger.py render` follows that timing list. It can replace selected roles with new WAV sounds, then writes separate output tracks, a combined mix, and a report.
+3. `patterns.py train` learns drum timing from one or more extracted projects and writes a PyTorch checkpoint.
+4. `patterns.py generate` samples a new drum sequence, uses one-shot sounds from a kit, and passes the resulting timing list to the same mixing code.
 
 ## Run the synthetic demo
 
