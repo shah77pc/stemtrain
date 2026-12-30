@@ -1,6 +1,6 @@
 # StemTrain
 
-An experimental Python project that cuts separate song tracks into reusable audio clips, swaps selected sounds, and rebuilds a mix. A second module learns drum-hit timing and renders patterns with a supplied kit.
+I built StemTrain as an experimental Python project to explore how separate, time-aligned audio tracks can be cut into reusable clips and assembled into a mix. I added a second module for learning drum-hit timing and rendering patterns with a supplied kit.
 
 A **stem** is one separate track from a song, such as drums, bass, or vocals. Here, **aligned** means those tracks start at the same point in time. The file named `arranger.py` handles the cutting, placement, and mixing steps.
 
